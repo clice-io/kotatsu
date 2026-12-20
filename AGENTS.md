@@ -5,10 +5,33 @@ and file system and process APIs. Library modules live under
 `include/kotatsu/<module>/` (`async`, `cli`, `codec`, `fs`, `http`, `ipc`,
 `meta`, `support`, `sys`, `zest`).
 
+The detailed rules live in the skills under `.agents/skills/`; each skill's
+description says when to load it. Load it at that moment — don't work from
+memory.
+
+## Hard Rules
+
+- **Never skip, disable, or weaken a failing test** — no `continue-on-error`,
+  no `skip = true` to hide breakage, no retries around flakiness. Fix the root
+  cause. A failure on your branch is yours to fix now, even if it looks
+  pre-existing (`main` is green), and never deferred to a follow-up PR.
+- **Never push unverified code.** Run formatting and the local test suites
+  before pushing ("it compiles" is not verified), and reproduce and fix
+  failures locally rather than pushing guesses at CI.
+- **Never rewrite history on an open PR branch** — no `--amend`, no force
+  push, no rebase without asking first. Append ordinary commits; squash merge
+  cleans up.
+- **Never create or push tags, trigger release workflows, or publish
+  anything** without explicit maintainer approval. Never change repository
+  settings, rulesets, or branch protection.
+- **Never merge without the maintainer's explicit authorization for that PR.**
+  Approval of the plan or of another PR does not carry over. A PR that is
+  green with every review thread handled is reported as ready, then left alone.
+
 ## Build systems
 
 kotatsu has two builds: **CMake**, the primary one, and **Bazel**, the one
-clice and catter consume.
+clice consumes.
 
 - CMake's configuration lives in `CMakePresets.json`; trees land in
   `build/<preset>/`. Build with `pixi run build [preset]` (default `debug`;
@@ -28,7 +51,7 @@ clice and catter consume.
 ## Testing
 
 - Tests live in `tests/<module>/`, split by level into `unit_tests`,
-  `system_tests` and TypeScript integration tests (the test-style skill).
+  `system_tests` and TypeScript integration tests (the `test-style` skill).
   `pixi run test [preset]` runs them all through ctest, which handles the
   snapshot dir and the drivers' paths. Running a test binary by hand — e.g. to
   pass `--test-filter` — must be done from the repo root with
@@ -48,9 +71,10 @@ names in its example updates those pages in the same PR.
 
 ## Skills
 
-Read the relevant skill before acting: `cpp-style` before writing C++,
-`test-style` before writing or moving tests, `build`/`test` to build and run
-suites, `pr` before committing or opening a PR, `format` (`pixi run format`)
-before every commit, `codex` before delegating work to the codex CLI
-(debugging, test writing, scoped implementation; reviews go to Opus
-subagents).
+Read the relevant skill under `.agents/skills/` before acting: `cpp-style`
+before writing C++, `test-style` before writing or moving tests,
+`build`/`test` to build and run suites, `pr` before committing, opening,
+watching or merging a PR, `resolve-comments` when handling PR review threads,
+`format` (`pixi run format`) before every commit, and `codex` before
+delegating work to the codex CLI (debugging, test writing, scoped
+implementation; code reviews go to subagents).

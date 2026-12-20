@@ -59,8 +59,7 @@ node_modules/
 /temp/
 
 .codex/
-.claude/*
-!.claude/skills/
+.claude/
 openspec/
 # Results of mismatched snapshots, written next to the snapshot.
 *.snap.yml.new

@@ -4,6 +4,9 @@
 [![GitHub license](https://img.shields.io/github/license/clice-io/kotatsu)](https://github.com/clice-io/kotatsu/blob/main/LICENSE)
 [![Actions status](https://github.com/clice-io/kotatsu/actions/workflows/main.yml/badge.svg)](https://github.com/clice-io/kotatsu/actions/workflows/main.yml)
 
+> [!NOTE]
+> kotatsu is maintained primarily as an internal foundation library for [clice](https://github.com/clice-io/clice). There are currently no plans to provide API or ABI stability guarantees — interfaces may change at any time to match clice's needs, so external projects should evaluate carefully before depending on it. External issues and pull requests are not accepted (the issue tracker is disabled).
+
 kotatsu is a C++23 async runtime with reflection-driven serialization, JSON-RPC and LSP, and cross-platform file system and process APIs. The runtime runs coroutine tasks with structured cancellation over sockets, pipes, child processes and timers. Around it are compile-time reflection and the codecs built on it (JSON, TOML, bincode, FlatBuffers), an HTTP client, a command-line parser and a test framework.
 
 ## Modules

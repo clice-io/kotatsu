@@ -1,7 +1,6 @@
 ---
 name: test
-description: Run kotatsu test suites. Optional args = suite (ctest | integration | all, default all) and cmake preset for the ctest suites (default `debug`). Runs in a forked context — test output stays out of the main conversation; only a digest returns.
-context: fork
+description: Run kotatsu test suites (ctest, integration, or all; default all) for a cmake preset (default `debug`). Keep verbose test output out of the main conversation — run in a subagent or digest from a log file so only a digest returns.
 ---
 
 Run the requested suites (default: all).

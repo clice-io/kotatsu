@@ -1,6 +1,6 @@
 ---
 name: codex
-description: Drive the codex CLI (GPT-6 astra) as a delegate — debugging, test writing, scoped implementation. Not for reviews, which go to Opus subagents. Read BEFORE invoking codex.
+description: Drive the codex CLI (GPT-6 astra) as a delegate — debugging, test writing, scoped implementation. Not for reviews, which go to subagents. Read BEFORE invoking codex.
 ---
 
 # Codex Delegation
@@ -8,7 +8,7 @@ description: Drive the codex CLI (GPT-6 astra) as a delegate — debugging, test
 `codex` is an installed CLI agent backed by GPT-6 astra — cheap, strong, and
 independent of this session's blind spots. Use it for root-causing a bug,
 adding tests to probe behavior, and implementing well-scoped tasks. Reviews of
-plans and code go to Opus subagents instead (the pr skill), not to codex.
+plans and code go to subagents instead (the pr skill), not to codex.
 
 ## Invocation
 
@@ -44,10 +44,12 @@ codex exec -m gpt-6-astra -c model_reasoning_effort=xhigh \
   format you want (e.g. "numbered findings, each with a minimal
   counterexample"). Codex reads files itself — point at paths instead of
   pasting content.
-- Codex does not auto-load `.claude/` docs — it discovers only `AGENTS.md`,
-  which this repo does not have. Any run that should follow project rules
-  (test writing, implementation) must be told in the prompt which
-  rule files to read first, e.g. `.claude/CLAUDE.md` and the cpp-style skill.
+- Codex discovers `AGENTS.md` and `.agents/skills/*/SKILL.md` frontmatter
+  automatically, loading full skill bodies only on demand. Any run that
+  should follow project rules (test writing, implementation) should still
+  name the skill files to read first in the prompt — e.g.
+  `.agents/skills/cpp-style/SKILL.md` and
+  `.agents/skills/test-style/SKILL.md` — so they are always applied.
 
 ## Multi-round sessions
 
@@ -97,7 +99,7 @@ only a fresh session recovers). Rules:
   runs them and you don't, or codex analyzes and you verify.
 - **Keep codex's raw output out of the main context.** Progress checks on a
   background run (log tail, new commits, report landed?) and the review of a
-  codex-authored diff go through a cheaper subagent that returns a digest or
+  codex-authored diff go through a subagent that returns a digest or
   ranked findings; the main session spot-checks and decides.
 
 ## Recipes
@@ -112,7 +114,7 @@ only a fresh session recovers). Rules:
   invoking `unit_tests` or `system_tests` directly.
 - **Implementation**: a well-scoped task with acceptance criteria and pointers
   to the 2-3 existing modules whose structure it should copy. Then review the
-  result with Opus subagents (the pr skill) and verify it.
+  result with subagents (the pr skill) and verify it.
 
 ## Recovery
 

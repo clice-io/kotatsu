@@ -1,7 +1,6 @@
 ---
 name: build
-description: Build kotatsu. Optional arg = cmake preset (default `debug`; also coverage, relwithdebinfo, asan, ubsan, asan-ubsan, tsan, no-exceptions, no-exceptions-no-rtti). Runs in a forked context — compile output and mechanical fixes stay out of the main conversation; only the outcome returns.
-context: fork
+description: Build kotatsu with a cmake preset (default `debug`; also coverage, relwithdebinfo, asan, ubsan, asan-ubsan, tsan, no-exceptions, no-exceptions-no-rtti). Keep verbose compile output out of the main conversation — run in a subagent or digest from a log file so only the outcome returns.
 ---
 
 Build the requested cmake preset (default `debug`, the day-to-day tree).
