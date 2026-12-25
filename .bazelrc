@@ -1,8 +1,14 @@
 common --enable_platform_specific_config
-# xclang comes from the clice Bazel registry, the rest from the Bazel Central
-# Registry.
+# kotatsu's third-party libraries and xclang come from the clice Bazel
+# registry, the rest from the Bazel Central Registry. The Central Registry is
+# asked first: resolving probes each registry in turn, and GitHub Pages, which
+# serves the clice registry, answers a hot missing path with a 503. Use the
+# Central Registry's GitHub source directly rather than bcr.bazel.build, whose
+# CDN intermittently returns an HTML 404 page with HTTP 200.
+common --registry=https://raw.githubusercontent.com/bazelbuild/bazel-central-registry/main/
 common --registry=https://bazel.clice.io/
-common --registry=https://bcr.bazel.build/
+# Downloads from them and from GitHub drop at times.
+common --experimental_repository_downloader_retries=10 --http_timeout_scaling=2
 # The toolchain is xclang's (MODULE.bazel), on every platform; rules_cc's
 # detection of another is off.
 common --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
