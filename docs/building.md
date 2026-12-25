@@ -21,11 +21,11 @@ Bazel splits the JSON parts of ipc into targets of their own (`:ipc_codec_json`,
 
 ## Bazel
 
-Every commit of `main` that passes the Bazel build is published to the [clice Bazel registry](https://bazel.clice.io) as version `0.1.0.<n>`, with the third-party libraries kotatsu uses; [metadata.json](https://bazel.clice.io/modules/kotatsu/metadata.json) lists the versions. Your build lists the registry before the Bazel Central Registry:
+Every commit of `main` that passes the Bazel build is published to the [clice Bazel registry](https://bazel.clice.io) as version `0.1.0.<n>`, with the third-party libraries kotatsu uses; [metadata.json](https://bazel.clice.io/modules/kotatsu/metadata.json) lists the versions. Your build lists the Bazel Central Registry before the clice registry:
 
 ```
+common --registry=https://raw.githubusercontent.com/bazelbuild/bazel-central-registry/main/
 common --registry=https://bazel.clice.io/
-common --registry=https://bcr.bazel.build/
 ```
 
 ```starlark

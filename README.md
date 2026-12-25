@@ -32,11 +32,11 @@ kotatsu needs a C++23 compiler; the code that includes its headers is compiled a
 
 ### Bazel
 
-Every commit of `main` that passes the Bazel build is published to the [clice Bazel registry](https://bazel.clice.io) as version `0.1.0.<n>`; [metadata.json](https://bazel.clice.io/modules/kotatsu/metadata.json) lists them, newest last. List the registry before the Bazel Central Registry in `.bazelrc`:
+Every commit of `main` that passes the Bazel build is published to the [clice Bazel registry](https://bazel.clice.io) as version `0.1.0.<n>`; [metadata.json](https://bazel.clice.io/modules/kotatsu/metadata.json) lists them, newest last. List the Bazel Central Registry before the clice registry in `.bazelrc`:
 
 ```
+common --registry=https://raw.githubusercontent.com/bazelbuild/bazel-central-registry/main/
 common --registry=https://bazel.clice.io/
-common --registry=https://bcr.bazel.build/
 common --cxxopt=-std=c++23 --host_cxxopt=-std=c++23
 ```
 
